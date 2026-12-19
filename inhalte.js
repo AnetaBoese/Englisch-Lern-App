@@ -1,8 +1,161 @@
 // Kursinhalte. Neue Situation = neuer Eintrag. "id" nie ändern, daran hängen Fortschritt und Audiodateien.
 // saetze: [Englisch, Deutsch, Tipp]  -> Audio <id>-s<Nr> in ton-<id>.json   (neue Sätze immer hinten anfügen, 4 pro Lektion)
+//         Bei stufe 'start' als viertes: Wort|Bedeutung;Wort|Bedeutung
 // dialog: ['a' = Gegenüber | 'b' = du, Englisch, Deutsch] -> Audio <id>-d<Nr> in ton-<id>.json
 // fragen: [Frage, [richtig, falsch, falsch]]   (zwei pro Lektion)
 window.KURS = [
+  { id: 'ghallo', stufe: 'start', name: 'Hallo und danke', en: 'Hello and thank you', kann: 'Ich kann jemanden begrüßen und Danke sagen.', wer: 'Verkäuferin', stimme: 'af_sarah',
+    saetze: [
+      ['Good morning!', 'Guten Morgen!', 'Geht bis mittags.', 'good|gut;morning|Morgen'],
+      ['Thank you!', 'Danke!', 'Das „th“: Zungenspitze leicht zwischen die Zähne.', 'thank|danken;you|dir, Ihnen'],
+      ['Yes, please.', 'Ja, bitte.', '„please“ sagst du, wenn du etwas möchtest.', 'yes|ja;please|bitte'],
+      ['No, thank you.', 'Nein, danke.', 'Immer mit „thank you“, dann klingt es freundlich.', 'no|nein;thank you|danke'],
+      ['How are you?', 'Wie geht es dir?', 'Passt für „du“ und „Sie“. Im Englischen gibt es nur „you“.', 'how|wie;are|bist, sind;you|du, Sie'],
+      ['I’m fine, thank you.', 'Mir geht es gut, danke.', 'I’m ist kurz für I am.', 'I’m|ich bin;fine|gut;thank you|danke'],
+      ['Excuse me!', 'Entschuldigung!', 'So sprichst du jemanden an.', 'excuse|entschuldigen;me|mich'],
+      ['Goodbye, have a nice day!', 'Auf Wiedersehen, schönen Tag!', 'Kurz reicht auch: Bye!', 'goodbye|auf Wiedersehen;have|hab;a nice day|einen schönen Tag']],
+    dialog: [
+      ['a', 'Good morning!', 'Guten Morgen!'],
+      ['b', 'Good morning! How are you today?', 'Guten Morgen! Wie geht es Ihnen heute?'],
+      ['a', 'I’m fine, thank you. A coffee?', 'Mir geht es gut, danke. Einen Kaffee?'],
+      ['b', 'Yes, please.', 'Ja, bitte.'],
+      ['a', 'Here you are. Have a nice day!', 'Bitte schön. Schönen Tag!'],
+      ['b', 'Thank you! Goodbye!', 'Danke! Auf Wiedersehen!']],
+    fragen: [['Welche Tageszeit ist es?', ['Morgen', 'Abend', 'Nacht']], ['Was bietet die Verkäuferin an?', ['Kaffee', 'Tee', 'Wasser']], ['Wie geht es der Verkäuferin?', ['Gut', 'Schlecht', 'Sie ist müde']], ['Möchte die Kundin den Kaffee?', ['Ja', 'Nein', 'Sie überlegt noch']]] },
+
+  { id: 'gich', stufe: 'start', name: 'Ich bin …', en: 'I am …', kann: 'Ich kann sagen, wer ich bin und wie es mir geht.', wer: 'Tom', stimme: 'am_michael',
+    saetze: [
+      ['My name is Anna.', 'Mein Name ist Anna.', 'Setze deinen Namen ein.', 'my|mein;name|Name;is|ist'],
+      ['I am from Germany.', 'Ich komme aus Deutschland.', 'Wörtlich: Ich bin von Deutschland.', 'I|ich;am|bin;from|aus, von;Germany|Deutschland'],
+      ['I am tired.', 'Ich bin müde.', 'Tausche aus: hungry = hungrig, happy = glücklich', 'I|ich;am|bin;tired|müde'],
+      ['This is my daughter.', 'Das ist meine Tochter.', 'son = Sohn, husband = Mann, friend = Freund oder Freundin', 'this|das;is|ist;my|meine;daughter|Tochter'],
+      ['We are on holiday.', 'Wir sind im Urlaub.', 'we are = wir sind', 'we|wir;are|sind;on holiday|im Urlaub'],
+      ['Are you from here?', 'Bist du von hier?', 'Bei der Frage tauschen „you“ und „are“ den Platz.', 'are|bist;you|du;from here|von hier'],
+      ['It is very nice here.', 'Es ist sehr schön hier.', 'very = sehr', 'it is|es ist;very|sehr;nice|schön;here|hier'],
+      ['I am not from here.', 'Ich bin nicht von hier.', 'not = nicht. Es steht direkt hinter „am“.', 'I am|ich bin;not|nicht;from here|von hier']],
+    dialog: [
+      ['a', 'Hello! My name is Tom.', 'Hallo! Mein Name ist Tom.'],
+      ['b', 'Hello! My name is Anna.', 'Hallo! Mein Name ist Anna.'],
+      ['a', 'Are you from here?', 'Bist du von hier?'],
+      ['b', 'No, I am from Germany.', 'Nein, ich komme aus Deutschland.'],
+      ['a', 'Oh, nice! Are you on holiday?', 'Oh, schön! Bist du im Urlaub?'],
+      ['b', 'Yes. It is very nice here.', 'Ja. Es ist sehr schön hier.']],
+    fragen: [['Wie heißt der Mann?', ['Tom', 'Tim', 'John']], ['Woher kommt Anna?', ['Aus Deutschland', 'Aus England', 'Von hier']], ['Warum ist Anna dort?', ['Sie macht Urlaub', 'Sie arbeitet', 'Sie wohnt dort']], ['Wie findet Anna es dort?', ['Sehr schön', 'Zu kalt', 'Langweilig']]] },
+
+  { id: 'gnicht', stufe: 'start', name: 'Ich verstehe nicht', en: 'I don’t understand', kann: 'Ich kann sagen, dass ich etwas nicht verstehe.', wer: 'Mann', stimme: 'bm_george',
+    saetze: [
+      ['I don’t understand.', 'Ich verstehe nicht.', 'don’t = nicht. Mit diesem Satz kommst du überall weiter.', 'I|ich;don’t|nicht;understand|verstehe'],
+      ['Again, please.', 'Noch einmal, bitte.', 'again = noch einmal', 'again|noch einmal;please|bitte'],
+      ['More slowly, please.', 'Langsamer, bitte.', 'more = mehr, slowly = langsam', 'more|mehr;slowly|langsam;please|bitte'],
+      ['I speak a little English.', 'Ich spreche ein bisschen Englisch.', 'a little = ein bisschen', 'I|ich;speak|spreche;a little|ein bisschen;English|Englisch'],
+      ['Do you speak German?', 'Sprechen Sie Deutsch?', 'Fragen beginnen oft mit „Do you …?“. Das „do“ übersetzt man nicht.', 'do|(Fragewort);you|Sie;speak|sprechen;German|Deutsch'],
+      ['I don’t know.', 'Ich weiß es nicht.', 'Das k in „know“ ist stumm: „nou“.', 'I|ich;don’t|nicht;know|weiß'],
+      ['What is this?', 'Was ist das?', 'Zeig dabei einfach auf die Sache.', 'what|was;is|ist;this|das'],
+      ['Yes, I understand.', 'Ja, ich verstehe.', 'understand = verstehen', 'yes|ja;I|ich;understand|verstehe']],
+    dialog: [
+      ['a', 'Hello! Do you need help?', 'Hallo! Brauchen Sie Hilfe?'],
+      ['b', 'I don’t understand. More slowly, please.', 'Ich verstehe nicht. Langsamer, bitte.'],
+      ['a', 'Do you need help?', 'Brauchen Sie Hilfe?'],
+      ['b', 'Yes, please. Do you speak German?', 'Ja, bitte. Sprechen Sie Deutsch?'],
+      ['a', 'No, I don’t. I speak English.', 'Nein. Ich spreche Englisch.'],
+      ['b', 'Okay. I speak a little English.', 'Okay. Ich spreche ein bisschen Englisch.']],
+    fragen: [['Was fragt der Mann?', ['Ob sie Hilfe braucht', 'Wie spät es ist', 'Wie sie heißt']], ['Spricht der Mann Deutsch?', ['Nein', 'Ja', 'Ein bisschen']], ['Was bedeutet „help“?', ['Hilfe', 'halb', 'hallo']], ['Wie viel Englisch spricht sie?', ['Ein bisschen', 'Gar keins', 'Sehr viel']]] },
+
+  { id: 'gessen', stufe: 'start', name: 'Essen und Trinken', en: 'Food and drink', kann: 'Ich kann etwas zu essen und zu trinken bestellen.', wer: 'Kellner', stimme: 'am_fenrir',
+    saetze: [
+      ['A coffee, please.', 'Einen Kaffee, bitte.', 'So bestellst du alles: A … , please.', 'a|ein, einen;coffee|Kaffee;please|bitte'],
+      ['Two coffees, please.', 'Zwei Kaffee, bitte.', 'Bei mehreren kommt ein s dazu: one coffee, two coffees.', 'two|zwei;coffees|Kaffees;please|bitte'],
+      ['I am hungry.', 'Ich habe Hunger.', 'Wörtlich: Ich bin hungrig.', 'I am|ich bin;hungry|hungrig'],
+      ['I like fish.', 'Ich mag Fisch.', 'Tausche aus: chicken = Hähnchen, bread = Brot', 'I|ich;like|mag;fish|Fisch'],
+      ['I don’t like cheese.', 'Ich mag keinen Käse.', 'I like = ich mag. I don’t like = ich mag nicht.', 'I|ich;don’t|nicht;like|mag;cheese|Käse'],
+      ['Can I have some water?', 'Kann ich etwas Wasser haben?', 'Can I have …? passt für alles, was du möchtest.', 'can|kann;I|ich;have|haben;some water|etwas Wasser'],
+      ['It is very good.', 'Es ist sehr gut.', 'Freut jeden Kellner.', 'it is|es ist;very|sehr;good|gut'],
+      ['The bill, please.', 'Die Rechnung, bitte.', 'bill = Rechnung', 'the|die;bill|Rechnung;please|bitte']],
+    dialog: [
+      ['a', 'Hello! What would you like?', 'Hallo! Was möchten Sie?'],
+      ['b', 'A coffee, please.', 'Einen Kaffee, bitte.'],
+      ['a', 'And to eat?', 'Und zu essen?'],
+      ['b', 'I like fish. Is it good?', 'Ich mag Fisch. Ist er gut?'],
+      ['a', 'Yes, it is very good.', 'Ja, er ist sehr gut.'],
+      ['b', 'Okay. The fish, please. And can I have some water?', 'Okay. Den Fisch, bitte. Und kann ich etwas Wasser haben?']],
+    fragen: [['Was trinkt die Kundin zuerst?', ['Kaffee', 'Tee', 'Saft']], ['Was isst sie?', ['Fisch', 'Hähnchen', 'Käse']], ['Wie ist der Fisch laut Kellner?', ['Sehr gut', 'Nicht so gut', 'Leider aus']], ['Was möchte sie noch?', ['Wasser', 'Brot', 'Die Rechnung']]] },
+
+  { id: 'ghaben', stufe: 'start', name: 'Haben und brauchen', en: 'Have and need', kann: 'Ich kann sagen, was ich habe und was ich brauche.', wer: 'Verkäufer', stimme: 'bm_lewis',
+    saetze: [
+      ['I have a question.', 'Ich habe eine Frage.', 'Damit beginnst du jedes Gespräch.', 'I|ich;have|habe;a question|eine Frage'],
+      ['I need help.', 'Ich brauche Hilfe.', 'I need = ich brauche', 'I|ich;need|brauche;help|Hilfe'],
+      ['Do you have a map?', 'Haben Sie eine Karte?', 'Do you have …? = Haben Sie …?', 'do|(Fragewort);you|Sie;have|haben;a map|eine Landkarte'],
+      ['I need a ticket.', 'Ich brauche eine Fahrkarte.', 'Tausche aus: a doctor = einen Arzt, a taxi = ein Taxi', 'I|ich;need|brauche;a ticket|eine Fahrkarte'],
+      ['I have a room here.', 'Ich habe hier ein Zimmer.', 'Passt an der Rezeption.', 'I|ich;have|habe;a room|ein Zimmer;here|hier'],
+      ['I don’t have a car.', 'Ich habe kein Auto.', 'I have = ich habe. I don’t have = ich habe nicht.', 'I|ich;don’t|nicht;have|habe;a car|ein Auto'],
+      ['I want this one.', 'Ich möchte dieses hier.', 'Zeig dabei darauf. Mit „please“ klingt es netter.', 'I|ich;want|will, möchte;this one|dieses hier'],
+      ['We need two keys.', 'Wir brauchen zwei Schlüssel.', 'one key, two keys', 'we|wir;need|brauchen;two|zwei;keys|Schlüssel']],
+    dialog: [
+      ['b', 'Hello! I have a question.', 'Hallo! Ich habe eine Frage.'],
+      ['a', 'Yes? What do you need?', 'Ja? Was brauchen Sie?'],
+      ['b', 'Do you have a map?', 'Haben Sie eine Karte?'],
+      ['a', 'Yes, we have big maps and small maps.', 'Ja, wir haben große und kleine Karten.'],
+      ['b', 'I want this one, please.', 'Ich möchte diese hier, bitte.'],
+      ['a', 'The small map. Here you are!', 'Die kleine Karte. Bitte schön!']],
+    fragen: [['Was sucht die Kundin?', ['Eine Landkarte', 'Eine Fahrkarte', 'Einen Schlüssel']], ['Welche Karten gibt es?', ['Große und kleine', 'Nur große', 'Gar keine']], ['Welche Karte nimmt sie?', ['Die kleine', 'Die große', 'Beide']], ['Was bedeutet „big“?', ['groß', 'klein', 'billig']]] },
+
+  { id: 'gwo', stufe: 'start', name: 'Wo ist …?', en: 'Where is …?', kann: 'Ich kann fragen, wo etwas ist.', wer: 'Frau', stimme: 'bf_emma',
+    saetze: [
+      ['Where is the toilet?', 'Wo ist die Toilette?', 'In den USA: Where is the bathroom?', 'where|wo;is|ist;the toilet|die Toilette'],
+      ['Where is the beach?', 'Wo ist der Strand?', '„the“ heißt der, die und das. Es gibt nur ein Wort.', 'where|wo;is|ist;the beach|der Strand'],
+      ['It is on the left.', 'Es ist auf der linken Seite.', 'left = links', 'it is|es ist;on the left|links'],
+      ['It is on the right.', 'Es ist auf der rechten Seite.', 'right = rechts', 'it is|es ist;on the right|rechts'],
+      ['Is it far?', 'Ist es weit?', 'far = weit', 'is|ist;it|es;far|weit'],
+      ['It’s near the station.', 'Es ist in der Nähe vom Bahnhof.', 'It’s ist kurz für it is. near = in der Nähe von', 'it’s|es ist;near|nahe bei;the station|dem Bahnhof'],
+      ['We are here.', 'Wir sind hier.', 'Praktisch auf der Karte. Gegenteil: there = dort', 'we|wir;are|sind;here|hier'],
+      ['I am looking for my hotel.', 'Ich suche mein Hotel.', 'to look for = suchen', 'I am|ich bin;looking for|am Suchen;my hotel|mein Hotel']],
+    dialog: [
+      ['b', 'Excuse me! I am looking for my hotel.', 'Entschuldigung! Ich suche mein Hotel.'],
+      ['a', 'What is the name of the hotel?', 'Wie heißt das Hotel?'],
+      ['b', 'Hotel Garden. Is it far?', 'Hotel Garden. Ist es weit?'],
+      ['a', 'No, it is near the station.', 'Nein, es ist in der Nähe vom Bahnhof.'],
+      ['b', 'Where is the station?', 'Wo ist der Bahnhof?'],
+      ['a', 'It is there, on the left side.', 'Er ist dort, auf der linken Seite.']],
+    fragen: [['Was sucht die Urlauberin?', ['Ihr Hotel', 'Den Strand', 'Die Toilette']], ['Ist es weit?', ['Nein', 'Ja', 'Das weiß die Frau nicht']], ['In der Nähe wovon ist das Hotel?', ['Vom Bahnhof', 'Vom Strand', 'Vom Museum']], ['Auf welcher Seite ist der Bahnhof?', ['Links', 'Rechts', 'Geradeaus']]] },
+
+  { id: 'gpreis', stufe: 'start', name: 'Zahlen und Preise', en: 'Numbers and prices', kann: 'Ich kann nach dem Preis fragen und bezahlen.', wer: 'Verkäuferin', stimme: 'af_bella',
+    saetze: [
+      ['How much is it?', 'Wie viel kostet es?', 'Wörtlich: Wie viel ist es?', 'how much|wie viel;is|ist;it|es'],
+      ['One, two, three, four, five.', 'Eins, zwei, drei, vier, fünf.', 'Zähl laut an den Fingern mit.', 'one|eins;two|zwei;three|drei;four|vier;five|fünf'],
+      ['Six, seven, eight, nine, ten.', 'Sechs, sieben, acht, neun, zehn.', 'eight klingt wie „eit“.', 'six|sechs;seven|sieben;eight|acht;nine|neun;ten|zehn'],
+      ['It is ten euros.', 'Es kostet zehn Euro.', 'Wörtlich: Es ist zehn Euro.', 'it is|es ist;ten|zehn;euros|Euro'],
+      ['That is too much.', 'Das ist zu viel.', 'too = zu, much = viel', 'that|das;is|ist;too much|zu viel'],
+      ['I pay by card.', 'Ich zahle mit Karte.', 'card = Bankkarte, map = Landkarte', 'I|ich;pay|zahle;by card|mit Karte'],
+      ['Do you have a small one?', 'Haben Sie ein kleines?', 'small = klein, big = groß', 'do|(Fragewort);you|Sie;have|haben;a small one|ein kleines'],
+      ['I’ll take two, please.', 'Ich nehme zwei, bitte.', 'I’ll ist kurz für I will. to take = nehmen', 'I’ll|ich werde;take|nehmen;two|zwei;please|bitte']],
+    dialog: [
+      ['b', 'Hello! How much is it?', 'Hallo! Wie viel kostet es?'],
+      ['a', 'It is ten euros.', 'Es kostet zehn Euro.'],
+      ['b', 'That is too much. Do you have a small one?', 'Das ist zu viel. Haben Sie ein kleines?'],
+      ['a', 'Yes, this one is five euros.', 'Ja, dieses hier kostet fünf Euro.'],
+      ['b', 'Good. I’ll take two, please.', 'Gut. Ich nehme zwei, bitte.'],
+      ['a', 'That is ten euros. Cash or card?', 'Das macht zehn Euro. Bar oder mit Karte?']],
+    fragen: [['Was kostet das große?', ['10 Euro', '5 Euro', '2 Euro']], ['Was kostet das kleine?', ['5 Euro', '10 Euro', '9 Euro']], ['Wie viele nimmt die Kundin?', ['Zwei', 'Eins', 'Fünf']], ['Was bedeutet „cash“?', ['bar', 'Kasse', 'Karte']]] },
+
+  { id: 'gbitten', stufe: 'start', name: 'Can und could', en: 'Can and could', kann: 'Ich kann höflich um etwas bitten.', wer: 'Mann', stimme: 'am_michael',
+    saetze: [
+      ['Can you help me?', 'Können Sie mir helfen?', 'can = können. Es steht in der Frage vorne.', 'can|können;you|Sie;help|helfen;me|mir'],
+      ['Can I sit here?', 'Kann ich hier sitzen?', 'Can I …? = Kann ich …? oder Darf ich …?', 'can|kann;I|ich;sit|sitzen;here|hier'],
+      ['I can swim.', 'Ich kann schwimmen.', 'Nach can steht immer die Grundform.', 'I|ich;can|kann;swim|schwimmen'],
+      ['I can’t find it.', 'Ich kann es nicht finden.', 'can’t = kann nicht', 'I|ich;can’t|kann nicht;find|finden;it|es'],
+      ['Could you help me, please?', 'Könnten Sie mir bitte helfen?', 'could ist das höfliche can. Wie im Deutschen: können, könnten.', 'could|könnten;you|Sie;help|helfen;me|mir;please|bitte'],
+      ['Could you repeat that, please?', 'Könnten Sie das bitte wiederholen?', '„could“ klingt wie „kudd“. Das l ist stumm.', 'could|könnten;you|Sie;repeat|wiederholen;that|das;please|bitte'],
+      ['Could I have a coffee, please?', 'Könnte ich bitte einen Kaffee haben?', 'Can I have …? geht auch. Could ist nur etwas höflicher.', 'could|könnte;I|ich;have|haben;a coffee|einen Kaffee;please|bitte'],
+      ['Could you take a photo, please?', 'Könnten Sie bitte ein Foto machen?', 'Ein Foto „nehmen“: take a photo', 'could|könnten;you|Sie;take|nehmen, machen;a photo|ein Foto;please|bitte']],
+    dialog: [
+      ['b', 'Excuse me, can I sit here?', 'Entschuldigung, kann ich hier sitzen?'],
+      ['a', 'Yes, of course.', 'Ja, natürlich.'],
+      ['b', 'Thank you. Could you help me, please?', 'Danke. Könnten Sie mir bitte helfen?'],
+      ['a', 'Sure! What do you need?', 'Klar! Was brauchen Sie?'],
+      ['b', 'Could you take a photo, please?', 'Könnten Sie bitte ein Foto machen?'],
+      ['a', 'Yes! One, two, three. Very nice!', 'Ja! Eins, zwei, drei. Sehr schön!']],
+    fragen: [['Was möchte die Frau zuerst?', ['Sich hinsetzen', 'Etwas trinken', 'Nach Hause gehen']], ['Ist der Platz frei?', ['Ja', 'Nein', 'Erst später']], ['Was soll der Mann machen?', ['Ein Foto', 'Einen Kaffee', 'Platz']], ['Was ist der Unterschied zwischen can und could?', ['could ist höflicher', 'could ist unhöflich', 'could heißt „kalt“']]] },
+
   { id: 'verstehen', name: 'Nachfragen', en: 'Asking again', kann: 'Ich kann nachfragen, wenn ich etwas nicht verstehe.', wer: 'Verkäufer', stimme: 'am_michael',
     saetze: [
       ['Sorry, I didn’t understand that.', 'Entschuldigung, das habe ich nicht verstanden.', 'Der wichtigste Satz überhaupt. Niemand nimmt dir das übel.'],
