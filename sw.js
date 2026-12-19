@@ -1,0 +1,4 @@
+const V='urlaubsenglisch-1594916e77',F=["./", "app.webmanifest", "figtree.woff2", "icon-180.png", "icon-512.png", "index.html", "inhalte.js", "outfit.woff2", "ton-ausflug.json", "ton-bahn.json", "ton-einkaufen.json", "ton-flughafen.json", "ton-hilfe.json", "ton-hotel.json", "ton-kennenlernen.json", "ton-problem.json", "ton-restaurant.json", "ton-verstehen.json", "ton-weg.json", "ton-zahlen.json"];
+self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('urlaubsenglisch-')&&x!=V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{if(e.request.method!='GET'||new URL(e.request.url).origin!=location.origin)return;e.respondWith(caches.open(V).then(c=>c.match(e.request,{ignoreSearch:true})).then(r=>r||fetch(e.request)))});
